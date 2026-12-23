@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const sourcePath = 'f:\\dco.ink\\packages\\web\\public\\favicon.png';
+const sourcePath = path.resolve(__dirname, '../../packages/web/public/favicon.svg');
 const publicDir = path.join(__dirname, 'public');
 
 if (!fs.existsSync(publicDir)) {

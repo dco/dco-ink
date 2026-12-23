@@ -2,6 +2,12 @@
   "name": "dcoink",
   "version": "0.1.1",
   "description": "The official zero-dependency Node.js/TypeScript SDK for dco.ink",
+  "homepage": "https://www.dco.ink",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dco/dco-ink.git",
+    "directory": "sdks/node"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

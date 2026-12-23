@@ -1,6 +1,6 @@
 # dcoink - Official Python SDK for dco.ink
 
-The official, beautifully typed Python SDK for [dco.ink](https://dco.ink) - the minimalist, privacy-first URL shortener.
+The official, beautifully typed Python SDK for [dco.ink](https://www.dco.ink) - the fast, simple, and reliable URL shortener.
 
 ## Installation
 
@@ -54,7 +54,7 @@ with Client(api_key="dco_xxxxxx") as client:
     # List history
     links = client.list_links(limit=10)
     for l in links:
-        print(l.short_url, l.clicks)
+        print(l.short_url, l.target_url)
         
     # Update and delete
     client.update_link("git", "https://github.com/new-target")

@@ -22,8 +22,8 @@ dependencies = [
 ]
 
 [project.urls]
-"Homepage" = "https://dco.ink"
-"Source" = "https://github.com/dco/dco-ink-tools"
+"Homepage" = "https://www.dco.ink"
+"Source" = "https://github.com/dco/dco-ink"
 
 [project.scripts]
 dcoink = "dcoink.cli:main"

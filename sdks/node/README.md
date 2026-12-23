@@ -1,6 +1,6 @@
 # dcoink - Node.js / TypeScript SDK
 
-The official, zero-dependency Node.js/TypeScript SDK for [dco.ink](https://dco.ink) - the minimalist, privacy-first URL shortener.
+The official, zero-dependency Node.js/TypeScript SDK for [dco.ink](https://www.dco.ink) - the fast, simple, and reliable URL shortener.
 
 ## Features
 
@@ -66,7 +66,7 @@ async function run() {
   // List history
   const history = await client.listLinks({ limit: 10 });
   for (const item of history) {
-    console.log(item.shortUrl, item.clicks);
+    console.log(item.shortUrl, item.targetUrl);
   }
       
   // Update and delete

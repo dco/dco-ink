@@ -1,5 +1,5 @@
 import './style.css';
-import { shorten, Client, DcoApiError } from 'dcoink';
+import { shorten, Client, DcoApiError } from './api';
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header>
@@ -190,7 +190,7 @@ async function init() {
 
   // Logo Link
   document.getElementById('logo-link')?.addEventListener('click', () => {
-    chrome.tabs.create({ url: 'https://dco.ink' });
+    chrome.tabs.create({ url: 'https://www.dco.ink' });
   });
 
   // Toggle Custom Code via Gear Icon
