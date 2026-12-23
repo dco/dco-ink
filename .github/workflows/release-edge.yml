@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18.x'
+          node-version: '22.x'
 
       - name: Build Node SDK dependency
         run: |
@@ -41,7 +41,14 @@ jobs:
           cd dist
           zip -r ../dco-ink-extension.zip ./*
 
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dco-ink-extension
+          path: extensions/edge/dco-ink-extension.zip
+
       - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: extensions/edge/dco-ink-extension.zip

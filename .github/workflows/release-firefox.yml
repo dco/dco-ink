@@ -1,0 +1,60 @@
+name: Release Firefox Extension
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'extensions/edge/manifest.firefox.json'
+    tags:
+      - 'ff-v*'
+  workflow_dispatch:
+
+jobs:
+  submit:
+    name: Build & Submit to Firefox Add-ons (AMO)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./extensions/edge
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Firefox Extension
+        run: npm run build:firefox
+
+      - name: Package Source Code (.zip)
+        run: |
+          zip -r dco-ink-firefox-source.zip . \
+            -x "node_modules/*" "dist/*" "dist-firefox/*" "*.zip" ".DS_Store" "store-assets/*"
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dco-ink-firefox-packages
+          path: |
+            extensions/edge/dist-firefox
+            extensions/edge/dco-ink-firefox-source.zip
+
+      - name: Submit to Firefox Add-ons (AMO)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          npx --yes web-ext sign \
+            --channel=listed \
+            --source-dir=dist-firefox \
+            --artifacts-dir=web-ext-artifacts \
+            --upload-source-code=dco-ink-firefox-source.zip \
+            --api-key="$AMO_JWT_ISSUER" \
+            --api-secret="$AMO_JWT_SECRET" \
+            --approval-timeout=0
