@@ -50,11 +50,21 @@ jobs:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
-          npx --yes web-ext sign \
+          set +e
+          OUTPUT=$(npx --yes web-ext sign \
             --channel=listed \
             --source-dir=dist-firefox \
             --artifacts-dir=web-ext-artifacts \
             --upload-source-code=dco-ink-firefox-source.zip \
             --api-key="$AMO_JWT_ISSUER" \
             --api-secret="$AMO_JWT_SECRET" \
-            --approval-timeout=0
+            --approval-timeout=0 2>&1)
+          STATUS=$?
+          echo "$OUTPUT"
+          if [ $STATUS -ne 0 ]; then
+            if echo "$OUTPUT" | grep -q "already exists"; then
+              echo "Version already exists on AMO, skipping."
+              exit 0
+            fi
+            exit $STATUS
+          fi
